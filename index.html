@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b32">
+<meta name="description" content="Your personal 2027 365-day savings challenge tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>365 Days of Savings</title>
+<style>
+:root{--ink:#18352d;--muted:#718078;--green:#1e5947;--mint:#dff1e5;--gold:#f1d49a;--paper:#f6f7f2;--line:#e4e9e2;--red:#f7dfdc;--shadow:0 12px 34px #18352d12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(135deg,#14382f,#245b48);color:white;padding:24px max(18px,calc((100% - 1040px)/2)) 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;letter-spacing:.15em;font-weight:800;color:#c8dfd1}.year{border:1px solid #ffffff45;border-radius:99px;padding:6px 12px;font-size:12px}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.12;margin:20px 0 5px;letter-spacing:-.04em}.sub{color:#c5d9ce;margin:0;font-size:14px}
+.wrap{max-width:1040px;margin:auto;padding:0 18px 50px}
+.hero{margin-top:-1px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);position:relative}
+.stathead{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:800}.total{font-size:clamp(30px,6vw,42px);font-weight:800;letter-spacing:-.05em;margin:5px 0 13px}
+.pill{background:var(--mint);color:var(--green);border-radius:99px;padding:6px 10px;font-size:12px;font-weight:750}
+.track{height:9px;background:#edf0eb;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#4c9a72,#b8d99b);width:0%;transition:width .25s}
+.progressline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#f7f9f5;border:1px solid #edf0eb;border-radius:13px;padding:12px}.stat strong{display:block;font-size:18px;letter-spacing:-.03em}.stat span{font-size:11px;color:var(--muted)}
+.section{margin-top:25px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.section h2{font-size:19px;letter-spacing:-.03em;margin:0}.hint{font-size:12px;color:var(--muted);margin:3px 0 0}
+.tabs{display:flex;gap:7px;background:#e9eee8;padding:4px;border-radius:12px}.tab{border:0;background:transparent;padding:8px 13px;border-radius:9px;color:#63736a;font-size:13px;font-weight:700}.tab.active{background:white;color:var(--green);box-shadow:0 2px 8px #18352d12}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 4px 16px #18352d08}
+.monthbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.monthbar strong{font-size:17px}.arrows{display:flex;gap:6px}.iconbtn{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--green);font-size:18px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.weekday{text-align:center;color:var(--muted);font-size:10px;font-weight:800;padding:4px 0}.day{min-height:48px;border:1px solid transparent;border-radius:10px;background:#f6f8f4;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 1px}.day .num{font-size:13px;font-weight:750}.day .mark{font-size:9px;line-height:1;color:var(--muted)}.day.empty{background:transparent}.day.future{background:#fafbf9;color:#aab3ac}.day.done{background:#e0f2e5;border-color:#c5e5ce;color:#17603f}.day.missed{background:#fae7e3;border-color:#f1d0ca;color:#a64b40}.day.today{outline:2px solid #c9953e;outline-offset:1px}.day:disabled{cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:13px;margin-top:13px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px}.dot.done{background:#80bd91}.dot.missed{background:#df9489}.dot.future{background:#dce2db}.dot.today{background:#d5a64f}
+.gridnums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.numcard{border:1px solid var(--line);background:#f8faf7;border-radius:10px;min-height:48px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}.numcard b{font-size:14px}.numcard small{font-size:9px;color:var(--muted)}.numcard.paid{background:#e0f2e5;border-color:#b9ddc3;color:#17603f}.numcard.paid small{color:#26734d}.numcard:active,.day:active{transform:scale(.97)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:750;font-size:12px;background:var(--green);color:white}.btn.secondary{background:#edf3ed;color:var(--green)}.btn.danger{background:#fae7e3;color:#9a463c}.btn:disabled{opacity:.4;cursor:not-allowed}
+.searchrow{display:flex;gap:8px;margin-bottom:12px}.searchrow input{width:100%;border:1px solid var(--line);background:#fbfcfa;border-radius:10px;padding:10px 12px;outline-color:#6b9b7c}
+.note{background:#fff8e9;border:1px solid #f2e4c5;border-radius:12px;padding:12px;color:#765a2b;font-size:12px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:25px 0}
+.modalback{position:fixed;inset:0;background:#10231dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modalback.show{display:flex}.modal{background:white;border-radius:18px;padding:20px;width:min(100%,420px);box-shadow:0 25px 70px #0004}.modal h3{margin:0 0 5px;font-size:20px}.modal p{color:var(--muted);font-size:13px;margin:0 0 15px}.field{display:block;margin:12px 0}.field span{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fbfcfa}.modalactions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173b32;color:white;padding:11px 16px;border-radius:99px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;z-index:8}.toast.show{opacity:1}
+@media(min-width:700px){.gridnums{grid-template-columns:repeat(10,minmax(0,1fr))}.calendar{gap:7px}.day{min-height:58px}.panel{padding:20px}.hero{padding:24px}}
+@media(max-width:390px){.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:16px}.gridnums{gap:5px}.numcard{min-height:44px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">YOUR PERSONAL SAVINGS TRACKER</div><div class="year">01 JAN — 31 DEC 2027</div></div><h1>365 Days of Savings</h1><p class="sub">Small deposits. One big achievement.</p></header>
+<main class="wrap">
+<section class="hero">
+ <div class="stathead"><div class="eyebrow">TOTAL SAVED</div><div class="pill" id="percentPill">0% complete</div></div>
+ <div class="total" id="totalSaved">₹0</div><div class="track"><div class="fill" id="progressFill"></div></div>
+ <div class="progressline"><span id="paidCount">0 of 365 amounts saved</span><span id="remainingPct">₹66,795 to go</span></div>
+ <div class="stats"><div class="stat"><strong id="remainingAmount">₹66,795</strong><span>Amount remaining</span></div><div class="stat"><strong id="paidDays">0</strong><span>Numbers completed</span></div><div class="stat"><strong id="daysLeft">365</strong><span>Challenge days left</span></div></div>
+</section>
+<section class="section">
+ <div class="sectionhead"><div><h2>Your 2027 calendar</h2><p class="hint">Tap a date to record a missed day or view deposits.</p></div><div class="pill" id="todayLabel">2027 challenge</div></div>
+ <div class="panel"><div class="monthbar"><button class="iconbtn" id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle">January 2027</strong><button class="iconbtn" id="nextMonth" aria-label="Next month">›</button></div><div class="calendar" id="calendar"></div><div class="legend"><span><i class="dot done"></i>Deposit recorded</span><span><i class="dot missed"></i>Marked missed</span><span><i class="dot future"></i>Future / no entry</span><span><i class="dot today"></i>Today</span></div></div>
+</section>
+<section class="section">
+ <div class="sectionhead"><div><h2>Savings number grid</h2><p class="hint">Tap any amount to mark it deposited. You can do them in any order.</p></div></div>
+ <div class="panel"><div class="searchrow"><input id="search" type="search" placeholder="Find a number (e.g. 125)" aria-label="Find a savings number"><div class="tabs"><button class="tab active" data-filter="all">All</button><button class="tab" data-filter="pending">To do</button><button class="tab" data-filter="paid">Paid</button></div></div><div class="gridnums" id="numberGrid"></div><div class="note">The 365 numbers add up to <b>₹66,795</b>. A calendar day and a savings number are tracked separately, so you can deposit multiple numbers on one day or catch up later.</div></div>
+</section>
+<section class="section"><div class="sectionhead"><div><h2>Your data</h2><p class="hint">Keep a backup somewhere safe. Data is stored in this browser on this device.</p></div></div><div class="panel"><div class="tools"><button class="btn secondary" id="exportBtn">Export backup</button><button class="btn secondary" id="importBtn">Import backup</button><button class="btn secondary" id="installBtn" hidden>Install app</button><button class="btn danger" id="resetBtn">Reset challenge</button><input type="file" id="fileInput" accept="application/json,.json" hidden></div><p class="hint" style="margin-top:12px">Tip: export a backup occasionally, especially before clearing browser data or changing phones.</p></div></section>
+<footer>Made for your 2027 savings goal · Your data stays on this device</footer>
+</main>
+<div class="modalback" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h3 id="modalTitle">Record deposit</h3><p id="modalSub"></p><div id="modalBody"></div><div class="modalactions"><button class="btn secondary" id="cancelModal">Cancel</button><button class="btn" id="saveModal">Save</button></div></div></div><div class="toast" id="toast"></div>
+<script>
+(()=>{
+const START='2027-01-01', END='2027-12-31', TOTAL=66795, KEY='savings365_2027_v1';
+const $=id=>document.getElementById(id);
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const within=d=>d>=START&&d<=END;
+const iso=(y,m,day)=>`${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+let data=load(), month=0, filter='all', query='', modalAction=null, deferredPrompt=null;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&x.version===1?x:{version:1,deposits:{},missed:{}}}catch{return {version:1,deposits:{},missed:{}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function paidSet(){return new Set(Object.keys(data.deposits).map(Number))}
+function renderStats(){const ids=paidSet(),saved=[...ids].reduce((a,b)=>a+b,0),pct=saved/TOTAL*100,now=todayISO();let left=365;if(now>END)left=0;else if(now>=START){const d=new Date(now+'T12:00:00');left=Math.max(0,Math.ceil((new Date(END+'T12:00:00')-d)/86400000)+1)}
+$('totalSaved').textContent=money(saved);$('remainingAmount').textContent=money(TOTAL-saved);$('paidDays').textContent=ids.size;$('paidCount').textContent=`${ids.size} of 365 amounts saved`;$('remainingPct').textContent=money(TOTAL-saved)+' to go';$('progressFill').style.width=pct+'%';$('percentPill').textContent=pct.toFixed(1)+'% complete';$('daysLeft').textContent=left;$('todayLabel').textContent=now<START?'Starts 1 Jan 2027':now>END?'Challenge ended':'Today · '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+function renderCalendar(){const y=2027,m=month,first=new Date(y,m,1).getDay(),offset=(first+6)%7,count=new Date(y,m+1,0).getDate(),now=todayISO(),cal=$('calendar');cal.innerHTML='';['MON','TUE','WED','THU','FRI','SAT','SUN'].forEach(w=>{let e=document.createElement('div');e.className='weekday';e.textContent=w;cal.append(e)});for(let i=0;i<offset;i++){let e=document.createElement('div');e.className='day empty';cal.append(e)}
+for(let d=1;d<=count;d++){const key=iso(y,m,d),items=Object.entries(data.deposits).filter(([n,v])=>v.date===key),isMiss=!!data.missed[key],isFuture=key>now;let b=document.createElement('button');b.className='day'+(items.length?' done':isMiss?' missed':isFuture?' future':'')+(key===now?' today':'');b.innerHTML=`<span class="num">${d}</span><span class="mark">${items.length?items.length+' paid':isMiss?'MISSED':isFuture?'':'—'}</span>`;b.title=items.length?items.map(([n])=>'₹'+n).join(', '):isMiss?'Marked missed':'Open date';b.addEventListener('click',()=>openDay(key));cal.append(b)}}
+function renderGrid(){const ids=paidSet(),grid=$('numberGrid');grid.innerHTML='';for(let n=1;n<=365;n++){if(query&&!String(n).includes(query))continue;if(filter==='paid'&&!ids.has(n))continue;if(filter==='pending'&&ids.has(n))continue;let b=document.createElement('button');b.className='numcard'+(ids.has(n)?' paid':'');b.innerHTML=`<b>${n}</b><small>${ids.has(n)?'✓ SAVED':'ADD'}</small>`;b.title=ids.has(n)?`₹${n} deposited on ${data.deposits[n].date}`:`Record ₹${n}`;b.addEventListener('click',()=>ids.has(n)?openExisting(n):openDeposit(n));grid.append(b)}}
+function render(){renderStats();renderCalendar();renderGrid()}
+function openModal(title,sub,body,action,label='Save'){ $('modalTitle').textContent=title;$('modalSub').textContent=sub;$('modalBody').innerHTML=body;$('saveModal').textContent=label;modalAction=action;$('modalBack').classList.add('show')}
+function closeModal(){$('modalBack').classList.remove('show');modalAction=null}
+function openDeposit(n){const today=todayISO(),defaultDate=within(today)?today:START;openModal('Record ₹'+n+' deposit','Choose the date you deposited this amount.',`<label class="field"><span>DEPOSIT DATE</span><input id="depositDate" type="date" min="${START}" max="${END}" value="${defaultDate}"></label><label class="field"><span>OPTIONAL NOTE</span><input id="depositNote" maxlength="100" placeholder="e.g. transferred to Flexi RD"></label>`,()=>{const date=$('depositDate').value;if(!within(date)){toast('Choose a date in 2027');return false}data.deposits[n]={date,note:$('depositNote').value.trim()};delete data.missed[date];persist();toast('₹'+n+' marked as deposited');closeModal();return true})}
+function openExisting(n){const v=data.deposits[n];openModal('₹'+n+' is saved','Deposited on '+v.date+(v.note?' · '+v.note:''),'<p style="margin:8px 0 0">You can remove this entry if it was added by mistake.</p>',()=>{delete data.deposits[n];persist();toast('Deposit removed');closeModal();return true},'Remove deposit')}
+function openDay(key){const items=Object.entries(data.deposits).filter(([n,v])=>v.date===key),isMiss=!!data.missed[key],past=key<todayISO();let list=items.length?'<p><b>Deposits recorded:</b> '+items.map(([n])=>'₹'+n).join(', ')+'</p>':'<p>No deposits recorded for this date.</p>';let controls='';if(!items.length&&past){controls=`<p>You can mark this date as missed, or leave it unmarked and add a deposit later.</p><button type="button" class="btn ${isMiss?'secondary':'danger'}" id="toggleMiss">${isMiss?'Undo missed status':'Mark as missed'}</button>`}else if(isMiss){controls='<p>This date is marked missed.</p><button type="button" class="btn secondary" id="toggleMiss">Undo missed status</button>'}openModal(new Date(key+'T12:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}), 'Daily activity',list+controls,()=>{closeModal();return true},'Done');const t=$('toggleMiss');if(t)t.onclick=()=>{if(data.missed[key])delete data.missed[key];else data.missed[key]=true;persist();closeModal();toast(data.missed[key]?'Day marked missed':'Missed status removed')}}
+$('prevMonth').onclick=()=>{month=(month+11)%12;renderCalendar()};$('nextMonth').onclick=()=>{month=(month+1)%12;renderCalendar()};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderGrid()});
+$('search').oninput=e=>{query=e.target.value.trim();renderGrid()};
+$('cancelModal').onclick=closeModal;$('modalBack').onclick=e=>{if(e.target===$('modalBack'))closeModal()};$('saveModal').onclick=()=>{if(modalAction)modalAction()};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='365-savings-backup-2027.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
+$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(x.version!==1||!x.deposits||!x.missed)throw Error();for(const [n,v] of Object.entries(x.deposits)){if(!/^\d+$/.test(n)||+n<1||+n>365||!v||!within(v.date))throw Error()}data=x;persist();toast('Backup restored')}catch{alert('That file does not look like a valid 365 Savings backup.')}e.target.value=''};
+$('resetBtn').onclick=()=>{if(confirm('Reset all saved deposits and missed-day marks? Export a backup first if you want to keep your progress.')){data={version:1,deposits:{},missed:{}};persist();toast('Challenge reset')}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+})();
+</script>
+</body></html>
